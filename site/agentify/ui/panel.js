@@ -36,6 +36,7 @@ section.on { display: block; }
 .msg.agent ul { margin: 4px 0 6px; padding-left: 18px; }
 .msg.agent table { border-collapse: collapse; margin: 6px 0; font-size: 13px; width: 100%; }
 .msg.agent th, .msg.agent td { border-bottom: 1px solid var(--a-line); padding: 3px 6px; }
+.msg.agent td[style*="right"], .msg.agent th[style*="right"] { white-space: nowrap; }
 .msg.agent a { color: var(--a-primary); }
 .msg.err { align-self: stretch; background: #fdecea; color: var(--a-bad); border: 1px solid #f5c2bd; }
 @media (prefers-color-scheme: dark) { .msg.err { background: #3a1714; border-color: #6b2620; color: #ffb4ab; } .msg.agent a { color: #b9b5ff; } }
@@ -160,6 +161,7 @@ export class AgentifyPanel extends HTMLElement {
   tab(name) {
     this.root.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === name)));
     this.root.querySelectorAll("section").forEach((s) => s.classList.toggle("on", s.dataset.pane === name));
+    if (name === "trace") { const t = this.$('section[data-pane="trace"]'); t.scrollTop = t.scrollHeight; }
     this.$("form.ask").style.display = name === "chat" ? "" : "none";
   }
 
@@ -225,8 +227,10 @@ export class AgentifyPanel extends HTMLElement {
     if (!html) return;
     const el = document.createElement("div");
     el.className = `ev ${e.type}`;
-    el.innerHTML = `<span style="color:var(--a-muted)">${new Date(e.at).toLocaleTimeString()}</span> ${html}`;
+    el.innerHTML = `<span style="color:var(--a-muted)">${new Date(e.at).toLocaleTimeString("en-GB")}</span> ${html}`;
     this.$(".trace").appendChild(el);
+    const pane = this.$('section[data-pane="trace"]');
+    pane.scrollTop = pane.scrollHeight;
     this.$("nav .count").textContent = String(++this.events);
   }
 
