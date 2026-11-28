@@ -1,0 +1,28 @@
+{
+  "brand": "Swift Courier",
+  "networks": [
+    {
+      "name": "swift_courier",
+      "front_man": "courier_dispatch",
+      "hocon": "./swift_courier.network.json",
+      "description": "Quotes same-day and next-day parcel delivery from a destination postcode. Needs no personal details.",
+      "tags": ["delivery", "peer-network"],
+      "sample_queries": ["Quote a same-day delivery of one small parcel from postcode 97209 to postcode 97214."]
+    }
+  ],
+  "llm_router": {
+    "base_url": "in-browser:agentify-demo",
+    "mock": true,
+    "note": "Informational only: when another site loads this network, it runs on that site's active router."
+  },
+  "allowed_peers": [],
+  "peer_policy": { "mode": "closed", "deny_origins": [], "note": "Swift Courier calls no other sites." },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [{ "network": "swift_courier", "front_man": "courier_dispatch", "aliases": ["swift_courier"], "url": "swift_courier" }],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": { "mode": "static", "host": "raw.githubusercontent.com (second origin for the demo)" },
+  "license": "MIT"
+}

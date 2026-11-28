@@ -1,0 +1,95 @@
+{
+  "brand": "Larkspur Print Studio Assistant",
+  "networks": [
+    {
+      "name": "larkspur_studio",
+      "front_man": "studio_concierge",
+      "hocon": "./larkspur_studio.network.json",
+      "description": "Choose, price and order small-batch print jobs, book consultations and pickups, get partner delivery quotes, and check other agentic websites.",
+      "tags": ["agentified-website", "small-business", "agentify-kit"],
+      "sample_queries": [
+        "What would you recommend for a cafe menu on eco paper?",
+        "Quote 250 double-sided business cards on recycled paper",
+        "Put 100 riso posters in the quote builder and order it",
+        "Book a design consultation on Thursday at 2pm",
+        "How much to deliver 250 business cards to 97214 same-day?",
+        "Check https://quietstack-labs.github.io/agentify-kit/ and tell me what its agents can do"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "in-browser:agentify-demo",
+    "mock": true,
+    "default_model": "agentify-demo-1",
+    "note": "Default inference is a deterministic in-browser demo router (no key, no cost). Visitors can bring their own OpenAI-compatible router and key; it is stored only in their browser.",
+    "byok_router": "https://openrouter.ai/api/v1",
+    "byok_presets": ["https://openrouter.ai/api/v1", "https://api.otari.ai/api/v1", "https://api.openai.com/v1", "https://api.groq.com/openai/v1", "http://localhost:11434/v1"]
+  },
+  "allowed_peers": ["https://raw.githubusercontent.com"],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Agents may load only partner networks from allowed_peers (Swift Courier is published there), each after the visitor approves. The trust inspector reads, but never runs, other sites' public files, also after approval."
+  },
+  "theme": { "primary": "#3f3d8f", "accent": "#e2603f" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "larkspur_studio",
+        "front_man": "studio_concierge",
+        "aliases": ["larkspur_studio", "studio_concierge"],
+        "url": "larkspur_studio"
+      }
+    ],
+    "imports": [
+      { "name": "swift_courier", "url": "https://raw.githubusercontent.com/quietstack-labs/agentify-kit/main/site/peers/swift-courier/swift_courier" }
+    ],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "host": "GitHub Pages",
+    "self_contained_runtime": true,
+    "runtime": "./agentify/agentify.js",
+    "browser_mock": true,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge.html",
+    "bridge_protocol": "agentify-bridge/v1",
+    "agentTools": [
+      "get_studio_info",
+      "search_catalog",
+      "quote_job",
+      "find_slots",
+      "show_product",
+      "fill_quote_form",
+      "submit_print_request",
+      "book_slot",
+      "inspect_agentic_site"
+    ],
+    "scopes": {
+      "studio_concierge": [],
+      "catalog_guide": ["get_studio_info", "search_catalog", "show_product"],
+      "quote_builder": ["get_studio_info", "search_catalog", "quote_job", "fill_quote_form", "submit_print_request"],
+      "scheduler": ["get_studio_info", "find_slots", "book_slot"],
+      "trust_inspector": ["inspect_agentic_site"]
+    },
+    "effects": {
+      "read": ["get_studio_info", "search_catalog", "quote_job", "find_slots", "show_product", "inspect_agentic_site"],
+      "write": ["fill_quote_form"],
+      "irreversible": ["submit_print_request", "book_slot"]
+    },
+    "bridgeShared": ["get_studio_info", "search_catalog", "quote_job", "find_slots"]
+  },
+  "private_context": {
+    "fields": ["customer_name", "customer_email", "delivery_postcode"],
+    "note": "Entered by the visitor under 'Your details'. Never sent to the model. Only delivery_postcode may pass to partner networks."
+  },
+  "license": "MIT"
+}

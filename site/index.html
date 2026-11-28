@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Larkspur Print Studio</title>
+  <meta name="description" content="A small-business print studio website whose agents price, order and book through the Open Agentic Web spec. Built with Agentify Kit.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/json" href="agent-manifest.json" title="Agent manifest">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src 'self' https:; object-src 'none'; base-uri 'self'">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap bar">
+      <a class="logo" href="./"><span class="mark" aria-hidden="true"></span>Larkspur <em>Print Studio</em></a>
+      <nav aria-label="Main">
+        <a href="#catalog">Prints</a><a href="#quote">Quote</a><a href="#visit">Visit</a><a href="#agents">For agents</a><a href="inspect.html">Inspector</a><a href="kit.html">Kit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Small-batch printing · Tue–Sat</p>
+          <h1>Prints for makers, cafés and tiny brands.</h1>
+          <p class="lede">Business cards, riso posters, stickers, zines and menus, printed in-house. Price a job, book a visit, or just ask the studio's agents: they use the same pricing rules and calendar as this page.</p>
+          <div class="cta"><button class="btn primary" id="ask-agents">Ask the studio's agents</button><a class="btn" href="#quote">Build a quote</a></div>
+          <p class="fine">This is an open agentic website: its agents are published as <a href="agent-manifest.json">agent-manifest.json</a> and run in your browser. No key needed to try it.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sheet s1"></div><div class="sheet s2"></div><div class="sheet s3"></div>
+          <div class="stamp">LPS<br><small>since 2019</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" class="wrap block">
+      <div class="head"><h2>What we print</h2><p>Every price below comes from the same rules the agents use.</p></div>
+      <div class="grid products" id="products"></div>
+    </section>
+
+    <section id="quote" class="band">
+      <div class="wrap block two">
+        <div>
+          <div class="head"><h2>Quote builder</h2><p>Change anything; the price updates instantly.</p></div>
+          <form id="quote-form" class="panel-card" novalidate>
+            <label>Product<select name="productId" id="q-product"></select></label>
+            <div class="row2">
+              <label>Quantity<input name="quantity" id="q-qty" type="number" min="1" step="1" value="250" inputmode="numeric"></label>
+              <label>Paper<select name="paper" id="q-paper"></select></label>
+            </div>
+            <div class="row2">
+              <label>Design help (hours)<input name="designHours" id="q-design" type="number" min="0" max="10" step="0.5" value="0"></label>
+              <div class="checks">
+                <label class="check"><input type="checkbox" name="doubleSided" id="q-double"> Double-sided</label>
+                <label class="check"><input type="checkbox" name="rush" id="q-rush"> Rush (+30%, half the time)</label>
+              </div>
+            </div>
+            <label>Notes for the studio<textarea name="notes" id="q-notes" rows="2" placeholder="Colours, artwork, deadline…"></textarea></label>
+            <button class="btn primary" type="submit">Send print request</button>
+            <p class="fine">Uses your contact details from <em>Your details</em> in the assistant panel. No payment online: we invoice on pickup.</p>
+          </form>
+        </div>
+        <aside class="receipt" id="quote-out" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <section id="visit" class="wrap block two">
+      <div>
+        <div class="head"><h2>Visit the studio</h2><p>Free 30-minute design consultations and pickup windows, Tuesday to Saturday.</p></div>
+        <div class="seg" role="group" aria-label="Visit type"><button type="button" data-kind="consult" aria-pressed="true">Consultation</button><button type="button" data-kind="pickup" aria-pressed="false">Pickup</button></div>
+        <div id="slots" class="slots"></div>
+      </div>
+      <div>
+        <div class="head"><h2>Your requests</h2><p>Stored only in this browser (demo).</p></div>
+        <ul id="requests" class="requests"></ul>
+      </div>
+    </section>
+
+    <section id="agents" class="band dark">
+      <div class="wrap block">
+        <div class="head"><h2>For agents and developers</h2><p>This site follows the Open Agentic Web MVP spec (profile 0.3). Everything is static files on GitHub Pages.</p></div>
+        <div class="grid facts">
+          <a class="fact" href="agent-manifest.json"><strong>agent-manifest.json</strong><span>Networks, router, peer policy, site actions</span></a>
+          <a class="fact" href="larkspur_studio.network.json"><strong>larkspur_studio.network.json</strong><span>5 agents, Neuro SAN data model (also as .hocon)</span></a>
+          <a class="fact" href="links.json"><strong>links.json</strong><span>Partner link: Swift Courier on a second origin</span></a>
+          <a class="fact" href="agentify/agentify.js"><strong>agentify/agentify.js</strong><span>The browser runtime (no dependencies)</span></a>
+          <a class="fact" href="bridge.html"><strong>bridge.html</strong><span>Read-only actions shared with partner sites</span></a>
+          <a class="fact" href="inspect.html"><strong>Inspector</strong><span>Check any agentic site's conformance</span></a>
+        </div>
+        <p class="fine">Call this network from your own agentic site: <code>https://quietstack-labs.github.io/agentify-kit/larkspur_studio</code></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p><strong>Larkspur Print Studio</strong> is a fictional demo business. Built by QuietStack Labs with <a href="kit.html">Agentify Kit</a> (MIT). <a href="https://github.com/quietstack-labs/agentify-kit">Source</a></p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

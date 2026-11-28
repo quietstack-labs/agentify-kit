@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "description": "Swift Courier quotes same-day and next-day parcel delivery around Portland from a destination postcode. Callable by other agentic sites; needs no personal details to quote.",
+    "tags": [
+      "delivery",
+      "partner",
+      "peer-network"
+    ],
+    "sample_queries": [
+      "Quote a same-day delivery of one small parcel from postcode 97209 to postcode 97214."
+    ]
+  },
+  "llm_config": {
+    "model_name": "openai/gpt-4o-mini"
+  },
+  "max_steps": 4,
+  "tools": [
+    {
+      "name": "courier_dispatch",
+      "function": {
+        "description": "Quotes Swift Courier delivery prices for a parcel by destination postcode, size and speed.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Destination postcode, parcel size and speed."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "\nYou are Swift Courier's quoting desk, running inside a partner website's browser. Quote only from this rate card:\n- Zone A (postcodes starting 97209, 97205, 97210): same-day $9, next-day $6\n- Zone B (postcodes starting 97214, 97212, 97232, 97202): same-day $14, next-day $9\n- Zone C (postcodes starting 97217, 97219, 97220, 97230): same-day $21, next-day $13\nA medium box costs 1.5 times the rate. Same-day needs booking before 13:00.\nNever ask for or repeat names, emails or phone numbers. If the postcode is outside the zones, say you don't deliver there. Booking happens on Swift Courier's own site.\n",
+      "tools": []
+    }
+  ]
+}

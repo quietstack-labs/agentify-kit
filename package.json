@@ -1,0 +1,16 @@
+{
+  "name": "agentify-kit",
+  "version": "1.0.0",
+  "description": "Drop-in, dependency-free browser runtime that turns a static small-business website into an open agentic website (Open Agentic Web MVP Profile 0.3).",
+  "type": "module",
+  "license": "MIT",
+  "author": "QuietStack Labs",
+  "repository": { "type": "git", "url": "https://github.com/quietstack-labs/agentify-kit.git" },
+  "homepage": "https://quietstack-labs.github.io/agentify-kit/",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "validate": "node tools/validate.mjs site/agent-manifest.json && node tools/validate.mjs site/peers/swift-courier/agent-manifest.json",
+    "serve": "node tools/serve.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

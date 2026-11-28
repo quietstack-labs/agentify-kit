@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agentify Kit</title>
+  <meta name="description" content="Drop-in, dependency-free runtime that turns a static small-business website into an open agentic website.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site"><div class="wrap bar"><a class="logo" href="./"><span class="mark" aria-hidden="true"></span>Agentify <em>Kit</em></a>
+    <nav aria-label="Main"><a href="./">Demo shop</a><a href="inspect.html">Inspector</a><a href="kit.html">Kit</a><a href="https://github.com/quietstack-labs/agentify-kit">GitHub</a></nav></div></header>
+  <main class="wrap block doc">
+    <div class="head"><h1>Agentify Kit</h1><p>Make a static small-business website an open agentic website in an afternoon. One folder, no build step, no server, no dependencies. MIT licensed.</p></div>
+
+    <h2>Why</h2>
+    <p>Most small businesses run on a static site with a contact form. Visitors' AI agents can't price a job, see free slots or place a request there, and the owner can't afford a hosted agent backend. Agentify Kit keeps the business rules in the site's own code, publishes the agents as public data (MVP Profile 0.3), and runs them in the visitor's browser on a free demo model or the visitor's own key.</p>
+
+    <h2>Three files and one script tag</h2>
+    <ol>
+      <li><strong><code>agent-manifest.json</code></strong>: your networks, router, peer policy and the actions agents may use.</li>
+      <li><strong><code>&lt;network&gt;.network.json</code></strong>: your agents in the Neuro SAN data model (and the same data as <code>.hocon</code>).</li>
+      <li><strong><code>site-actions.js</code></strong>: your operations, each with a JSON Schema and an effect.</li>
+    </ol>
+<pre><code>&lt;script type="module"&gt;
+  import { mountAgentify } from "./agentify/agentify.js";
+  mountAgentify({ manifest: "./agent-manifest.json", network: "my_bakery" });
+&lt;/script&gt;</code></pre>
+
+    <h2>Declare what your site can do</h2>
+<pre><code>// site-actions.js
+export async function registerActions(registry) {
+  registry.register({
+    name: "quote_cake",
+    effect: "read",              // read | write | irreversible
+    availability: "bridge",      // also share this read with partner sites
+    description: "Price a celebration cake by size and flavour.",
+    inputSchema: { type: "object", required: ["size"], additionalProperties: false,
+      properties: { size: { type: "string", enum: ["6in", "8in", "10in"] } } },
+    execute: ({ size }) =&gt; ({ ok: true, total: { "6in": 38, "8in": 52, "10in": 70 }[size] }),
+  });
+}</code></pre>
+    <p>The runtime, not the model, owns safety: it validates arguments against the schema, shows the visitor the destination and arguments before any write, binds a request id and argument digest to the receipt, reports timeouts after a write as <em>unknown</em> and never retries them, and can <code>verify()</code> the business outcome after a write.</p>
+
+    <h2>What the runtime enforces</h2>
+    <ul>
+      <li>Validation before any model call: malformed networks, duplicate or missing agent references, wrong front agent, unresolved HOCON, unsupported coded tools.</li>
+      <li>Agent loop with streaming, tool calls, delegation, error propagation and bounded history.</li>
+      <li>Peer loading by URL (<code>https://site/base/network</code> → <code>agent-manifest.json</code> → exact name → definition), with a consent card per contact naming the origin and request.</li>
+      <li>Private context (<code>sly_data</code>) is never in prompts and is deny-by-default across sites; only fields an <code>allow</code> rule names pass.</li>
+      <li>The visitor's key goes only to their router; peers inherit the caller's router and can't change it.</li>
+      <li>Limits on composition depth, agent invocations, remote calls, concurrency, steps and wall time; cycles stop with a visible error.</li>
+      <li>Optional read-only cross-site action bridge (<code>agentify-bridge/v1</code>) using origin-checked <code>postMessage</code>.</li>
+      <li>MCP client (Streamable HTTP) with consent before discovery and each call.</li>
+    </ul>
+
+    <h2>Demo mode for every site</h2>
+    <p>Give <code>mountAgentify</code> a <code>playbooks</code> object to script a deterministic demo model per agent. It calls the same tools through the same runtime, so judges, customers and CI can try your agents with no key. Visitors switch to their own OpenAI-compatible router (OpenRouter, Mozilla Otari, OpenAI, Groq or a local Ollama) under <em>Model</em>.</p>
+
+    <h2>Starter generator</h2>
+    <p>Fill this in to get starter files for your own site.</p>
+    <form id="gen" class="panel-card">
+      <div class="row2"><label>Business name<input id="g-name" value="Bluebell Bakery"></label><label>Network name (snake_case)<input id="g-net" value="bluebell_bakery"></label></div>
+      <label>What the assistant does<input id="g-desc" value="Answers questions about cakes, prices celebration cakes and books pickup times."></label>
+      <label>Actions (one per line: name, effect, description)<textarea id="g-actions" rows="4">quote_cake, read, Price a celebration cake by size and flavour.
+find_pickup_times, read, List free pickup times.
+place_cake_order, irreversible, Place a cake order for pickup.</textarea></label>
+      <button class="btn primary" type="submit">Generate</button>
+    </form>
+    <h3>agent-manifest.json</h3><pre><code id="out-manifest"></code></pre>
+    <h3 id="out-net-title">network.json</h3><pre><code id="out-net"></code></pre>
+    <p>Validate them with <code>node tools/validate.mjs path/to/agent-manifest.json</code> before you publish, then check the live site with the <a href="inspect.html">Inspector</a>.</p>
+  </main>
+  <footer class="wrap foot"><p>Agentify Kit by QuietStack Labs · MIT · <a href="https://github.com/quietstack-labs/agentify-kit">github.com/quietstack-labs/agentify-kit</a></p></footer>
+  <script type="module" src="js/kit-page.js"></script>
+</body>
+</html>

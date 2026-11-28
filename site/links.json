@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "larkspur_studio": {
+      "swift_courier": "https://raw.githubusercontent.com/quietstack-labs/agentify-kit/main/site/peers/swift-courier/swift_courier"
+    }
+  }
+}

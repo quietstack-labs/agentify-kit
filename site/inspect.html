@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agentic Site Inspector</title>
+  <meta name="description" content="Check any open agentic website against the MVP spec: manifest, networks, links, peers and site actions, read in your browser.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site"><div class="wrap bar"><a class="logo" href="./"><span class="mark" aria-hidden="true"></span>Agentify <em>Inspector</em></a>
+    <nav aria-label="Main"><a href="./">Demo shop</a><a href="inspect.html">Inspector</a><a href="kit.html">Kit</a></nav></div></header>
+  <main class="wrap block doc">
+    <div class="head"><h1>Agentic Site Inspector</h1><p>Before your agents call another site, see what it publishes. The inspector reads a site's <code>agent-manifest.json</code>, network definitions and <code>links.json</code>, checks them against the Open Agentic Web MVP spec (profile 0.3), and lists its agents, the sites they call and the actions they can take. It reads files only; it never runs the other site's agents.</p></div>
+    <form class="inspect-form" id="f">
+      <input id="u" type="url" required placeholder="https://example.com/ or a network or manifest URL" aria-label="Site URL">
+      <button class="btn primary" type="submit">Inspect</button>
+    </form>
+    <p class="fine" id="dest">Pressing Inspect sends public GET requests (no cookies, no referrer) to the origin you entered.</p>
+    <div class="samples" id="samples"></div>
+    <div id="out" aria-live="polite"></div>
+  </main>
+  <footer class="wrap foot"><p>Part of <a href="kit.html">Agentify Kit</a> by QuietStack Labs (MIT). Also available as a CLI: <code>node tools/inspect.mjs &lt;url&gt;</code>.</p></footer>
+  <script type="module" src="js/inspect-page.js"></script>
+</body>
+</html>

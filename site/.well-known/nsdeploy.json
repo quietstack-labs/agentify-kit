@@ -1,0 +1,8 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    { "network": "larkspur_studio", "front_man": "studio_concierge", "aliases": ["larkspur_studio", "studio_concierge"], "url": "larkspur_studio" }
+  ],
+  "imports": [],
+  "link_updates": { "mode": "browser-local" }
+}
