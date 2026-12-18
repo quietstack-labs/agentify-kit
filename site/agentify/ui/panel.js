@@ -113,7 +113,7 @@ export class AgentifyPanel extends HTMLElement {
     const r = this.root;
     r.innerHTML = `<style>${CSS}</style>
       <button class="launcher" part="launcher" aria-label="Open the site assistant">✦ ${esc(cfg.launcherLabel || "Ask our agents")}</button>
-      <div class="drawer" role="dialog" aria-label="${esc(cfg.brand)}">
+      <div class="drawer" role="complementary" aria-label="${esc(cfg.brand)}">
         <header><div class="brand">${esc(cfg.brand)}</div><button class="x" aria-label="Close">×</button>
           <div class="badge"><span class="dot"></span><span class="router"></span></div></header>
         <nav role="tablist">
