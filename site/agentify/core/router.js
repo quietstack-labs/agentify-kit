@@ -20,7 +20,7 @@ export class OpenAICompatibleRouter {
     this.baseUrl = String(baseUrl || "").replace(/\/+$/, "");
     this.model = model;
     this.temperature = temperature;
-    this.fetch = fetchImpl;
+    this.fetch = (...args) => fetchImpl(...args); // plain call: a browser fetch throws "Illegal invocation" when called as a method
     // The key lives only in this closure; it is never placed on a public property.
     const key = String(apiKey || "");
     this.authHeader = () => (key ? { authorization: `Bearer ${key}` } : {});
