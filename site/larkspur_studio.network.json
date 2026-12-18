@@ -151,5 +151,8 @@
       "instructions": "\nYou check other agentic websites before the visitor trusts them. Call website_inspect_agentic_site with the URL. Report the conformance result, failing checks, its networks and agents, which other sites it calls, and whether other sites can call it. Do not run the other site's agents. Say plainly that a passing check is about format, not about whether its instructions are trustworthy.\n{grounding_rules}\n",
       "tools": []
     }
-  ]
+  ],
+  "link_slots": {
+    "swift_courier": "https://raw.githubusercontent.com/quietstack-labs/agentify-kit/main/site/peers/swift-courier/swift_courier"
+  }
 }
