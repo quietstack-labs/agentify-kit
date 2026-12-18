@@ -126,7 +126,7 @@ export class AgentifyPanel extends HTMLElement {
         <section data-pane="trace"><p class="intro">Everything the runtime did: validation, agents, tool calls, consent, confirmations, private-context boundaries and receipts. Keys are never logged.</p><div class="trace"></div></section>
         <section data-pane="details"></section>
         <section data-pane="settings"></section>
-        <form class="ask"><textarea rows="1" placeholder="Ask about prints, prices, slots…" aria-label="Message"></textarea><button type="submit">Send</button></form>
+        <form class="ask"><textarea rows="1" data-agent-check="input" placeholder="Ask about prints, prices, slots…" aria-label="Message"></textarea><button type="submit" data-agent-check="send">Send</button></form>
       </div>`;
     this.$ = (s) => r.querySelector(s);
     this.drawer = this.$(".drawer");
@@ -287,7 +287,7 @@ export class AgentifyPanel extends HTMLElement {
     pane.innerHTML = `<p class="intro">Private context (<code>sly_data</code>). These values are never put in a model prompt. Only this site's booking and request code reads them, and a partner network gets only fields the published network explicitly allows.</p>
       ${(this.cfg.fields || []).map((f) => `<label for="f_${f.key}">${esc(f.label)}</label><input id="f_${f.key}" data-key="${f.key}" type="${f.type || "text"}" autocomplete="${f.autocomplete || "off"}" value="${esc(d[f.key] || "")}" placeholder="${esc(f.placeholder || "")}">`).join("")}
       <label class="check"><input type="checkbox" class="remember" ${d.__remember ? "checked" : ""}> Remember on this device</label>
-      <div class="row" style="display:flex;gap:8px;margin-top:10px"><button class="btn primary save">Save</button><button class="btn ghost clear">Clear</button></div><div class="saved"></div>`;
+      <div class="row" style="display:flex;gap:8px;margin-top:10px"><button class="btn primary save" data-agent-check="key-save">Save</button><button class="btn ghost clear">Clear</button></div><div class="saved"></div>`;
     const collect = () => Object.fromEntries([...pane.querySelectorAll("input[data-key]")].map((i) => [i.dataset.key, i.value.trim()]));
     pane.querySelector(".save").addEventListener("click", () => { this.handlers.saveDetails(collect(), pane.querySelector(".remember").checked); pane.querySelector(".saved").textContent = "Saved. Agents still can't see these values."; });
     pane.querySelector(".clear").addEventListener("click", () => { pane.querySelectorAll("input[data-key]").forEach((i) => (i.value = "")); this.handlers.saveDetails({}, false); pane.querySelector(".saved").textContent = "Cleared."; });
@@ -303,7 +303,7 @@ export class AgentifyPanel extends HTMLElement {
         <label for="preset">Router</label><select id="preset">${ROUTER_PRESETS.map((p) => `<option value="${p.id}">${esc(p.label)}</option>`).join("")}<option value="custom">Custom OpenAI-compatible URL</option></select>
         <label for="base">Base URL</label><input id="base" placeholder="https://openrouter.ai/api/v1" value="${esc(s.baseUrl || "")}">
         <label for="model">Model</label><input id="model" value="${esc(s.model || "")}">
-        <label for="key">API key</label><input id="key" type="password" autocomplete="off" value="${esc(s.apiKey || "")}" placeholder="sk-…">
+        <label for="key">API key</label><input id="key" data-agent-check="key" type="password" autocomplete="off" value="${esc(s.apiKey || "")}" placeholder="sk-…">
         <div class="note">Your key stays in this browser (localStorage for this site only). It is sent only to the router above, never to this site's host, partner sites, prompts or the activity log. Anyone who can run scripts on this page could read it, so use a key with a spending limit.</div>
       </div>
       <div class="row" style="display:flex;gap:8px;margin-top:10px"><button class="btn primary save">Save</button><button class="btn ghost del">Delete stored profile</button></div><div class="saved"></div>
@@ -315,6 +315,7 @@ export class AgentifyPanel extends HTMLElement {
       pane.querySelector(".demo-note").style.display = mode === "demo" ? "" : "none";
     };
     pane.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => { mode = b.dataset.mode; paint(); }));
+    pane.querySelector("#key").addEventListener("input", (e) => { if (e.target.value.trim()) { mode = "byok"; paint(); } });
     const preset = pane.querySelector("#preset");
     const match = ROUTER_PRESETS.find((p) => p.baseUrl === s.baseUrl);
     preset.value = match ? match.id : s.baseUrl ? "custom" : "openrouter";
